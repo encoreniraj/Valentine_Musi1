@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine For You ❤️</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        font-family: 'Segoe UI', sans-serif;
+        color: #fff;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .container {
+        max-width: 700px;
+        padding: 30px;
+        background: rgba(0,0,0,0.25);
+        border-radius: 20px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    h1 {
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 20px;
+        margin-bottom: 25px;
+    }
+
+    .btn {
+        padding: 12px 30px;
+        margin: 10px;
+        border: none;
+        border-radius: 30px;
+        font-size: 18px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .yes {
+        background: #00e676;
+        color: #000;
+    }
+
+    .no {
+        background: #ff1744;
+        color: #fff;
+        position: relative;
+    }
+
+    .message {
+        margin-top: 20px;
+        font-size: 18px;
+        color: #ffe082;
+        min-height: 40px;
+    }
+
+    /* Falling hearts & flowers */
+    .fall {
+        position: fixed;
+        top: -50px;
+        font-size: 24px;
+        animation: fall linear infinite;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(110vh);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="box">
+    <h1>❤️ Happy Valentine’s Day ❤️</h1>
+    <p id="question">
+        Do you think I can be a best version of your Man to protect and love you?
+    </p>
+
+    <button class="btn yes" onclick="yesClick()">Yes</button>
+    <button class="btn no" id="noBtn" onclick="noClick()">No</button>
+
+    <div class="message" id="message"></div>
+</div>
+
+<script>
+let step = 1;
+
+function yesClick() {
+    const q = document.getElementById("question");
+    const m = document.getElementById("message");
+
+    m.innerText = "";
+
+    if (step === 1) {
+        q.innerText = "Have you realized that our love is connected in a way which can find our eternal peace?";
+        step++;
+    } 
+    else if (step === 2) {
+        q.innerText = "I always kept you in my heart as a god or angel of my life. I’m your devotee where my day will not be good until I see you at the beginning of the day. Will you be with me for the rest of your life where I can love you like a kid and pray to you like my goddess?";
+        step++;
+    } 
+    else if (step === 3) {
+        q.innerText = "Will you give me a chance to be your Man?";
+        step++;
+        document.getElementById("noBtn").addEventListener("mouseover", moveNo);
+    } 
+    else {
+        startCelebration();
+    }
+}
+
+function noClick() {
+    const m = document.getElementById("message");
+
+    if (step === 1) {
+        m.innerText = "Remember there’s many things to come up between us. I never loved you with condition; it is always unconditional.";
+    } 
+    else if (step === 2) {
+        m.innerText = "One thing about us is our genuine feeling where we never choose others even in our cold phase.";
+    } 
+    else if (step === 3) {
+        m.innerText = "Remember your Man Niraj, who can handle all your aggression, drama, and can turn it into a lovey mood.";
+    }
+}
+
+function moveNo() {
+    const btn = document.getElementById("noBtn");
+    const x = Math.random() * (window.innerWidth - btn.offsetWidth);
+    const y = Math.random() * (window.innerHeight - btn.offsetHeight);
+    btn.style.position = "fixed";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+function startCelebration() {
+    document.getElementById("box").innerHTML = "";
+
+    setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "fall";
+        el.innerText = Math.random() > 0.5 ? "❤️" : "🌸";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(el);
+
+        setTimeout(() => el.remove(), 6000);
+    }, 200);
+}
+</script>
+
+</body>
+</html>
